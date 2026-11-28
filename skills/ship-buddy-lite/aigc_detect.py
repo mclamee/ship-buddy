@@ -14,7 +14,7 @@ MAX = 800_000
 
 # name -> (regex, domestic filed?)
 PROVIDERS = {
-    "火山引擎 / 豆包": (r"volces\.com|volcengine|ark\.cn-beijing|doubao|豆包|火山引擎", True),
+    "火山引擎 / 豆包": (r"volces\.com|volcengine|ark\.cn-beijing|doubao[-_.]|豆包.{0,5}模型|火山引擎", True),
     "阿里云百炼 / 千问 / 万相": (r"dashscope|bailian|qwen|tongyi|通义|千问|万相", True),
     "DeepSeek": (r"api\.deepseek\.com|deepseek", True),
     "智谱 / GLM": (r"bigmodel\.cn|zhipu|chatglm|\bglm-\d|智谱", True),
@@ -22,17 +22,17 @@ PROVIDERS = {
     "腾讯混元": (r"hunyuan|混元", True),
     "Kimi / 月之暗面": (r"moonshot|kimi-|月之暗面", True),
     "MiniMax": (r"minimax", True),
-    "硅基流动（聚合平台）": (r"siliconflow|硅基流动", True),
+    "硅基流动（聚合平台）": (r"siliconflow|硅基流动", None),
     "OpenAI": (r"api\.openai\.com|from openai|openai\.(OpenAI|Client)|['\"]gpt-(4|5)|chatgpt|dall-?e", False),
     "Anthropic / Claude": (r"api\.anthropic\.com|anthropic[-_.]?sdk|@anthropic-ai|claude-(3|4|opus|sonnet|haiku)|Anthropic Claude", False),
     "Google Gemini": (r"generativelanguage\.googleapis|google_generative_ai|@google/generative-ai|['\"]gemini-\d", False),
-    "OpenRouter 等境外聚合": (r"openrouter\.ai|together\.ai|fireworks\.ai|groq\.com", False),
+    "模型网关": (r"openrouter\.ai|together\.ai|fireworks\.ai|groq\.com|apiyi\.com|dmxapi\.", None),
 }
 FEATURES = {
     "AI 对话 / 聊天": r"chat/completions|ChatCompletion|messages\.create|AI助手|AI 助手|ai_chat|chatbot|智能对话",
     "图片生成": r"images/generations|text2image|txt2img|文生图|image_generation|生成图片|AI绘画|AI 绘画",
     "视频生成": r"video_generation|text2video|文生视频|生成视频|seedance|kling|可灵",
-    "语音合成 / 换声": r"text-to-speech|flutter_tts|TtsService|AVSpeechSynthesizer|语音合成|voice_clone|声音克隆|变声",
+    "语音生成接口线索": r"audio/tts|audio/speech|text-to-speech|语音合成|voice_clone|声音克隆|变声",
     "换脸 / 人像编辑": r"face_swap|faceswap|换脸|人像生成|AI写真",
 }
 SHARE = r"发布到|广场|社区|community_feed|share_to_square|is_public|isPublic|is_private|评论区|postComment|createPost|publishPost"
@@ -64,6 +64,8 @@ def main(root):
         for i, line in enumerate(text.splitlines(), 1):
             if len(line) > 600 or COMMENT.match(line):
                 continue
+            # Ignore trailing comments on ordinary code lines; retain URL literals.
+            line = re.sub(r'''(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|(?P<comment>\s+(?://|#).*)''', lambda m: '' if m['comment'] else m[0], line)
             for name, (pat, _) in PROVIDERS.items():
                 if len(hits[name]) < 3 and re.search(pat, line, re.I):
                     hits[name].append(f"{rel}:{i}")
@@ -82,7 +84,7 @@ def main(root):
     if not found:
         print("未在客户端代码和配置里发现。请确认后端调用的是哪家模型。\n")
     for name, filed, ev in found:
-        tag = "国内已备案厂商" if filed else "**境外模型，无国内备案**"
+        tag = {True: "国内模型线索，备案与授权待核", False: "境外模型线索，国区是否启用待核", None: "调用平台线索，底层模型及授权方待核"}[filed]
         print(f"- {name}（{tag}）— {', '.join(ev)}")
     print("\n## AI 功能\n")
     feats = [(n, hits[n]) for n in FEATURES if hits[n]]
@@ -95,16 +97,13 @@ def main(root):
     print("\n## AI 生成内容标识\n")
     print(f"- {', '.join(hits['label'])}" if hits["label"] else "未发现「AI 生成」标识文案。《人工智能生成合成内容标识办法》要求显式标识。")
     print("\n## 初判\n")
-    if any(not f for _, f, _ in found):
-        if any(f for _, f, _ in found):
-            print("- 同时发现国内和境外模型：多半是按地区分别接入。核对中国大陆版本实际调用的是哪一家（看地区配置、构建 flavor、后端路由），只要中国大陆版本只用国内已备案模型即可。")
-        else:
-            print("- 只发现境外模型：中国大陆版本需换用已备案模型，或关闭对应 AI 功能后选「否」。")
+    if any(f is False for _, f, _ in found) and any(f is True for _, f, _ in found):
+        print("- 同时发现国内和境外模型线索。不能据此断定国区调用了谁；请核对当前发布版本、服务端地区路由和回退模型。")
     if found or feats:
-        print("- 「人工智能生成或合成内容」很可能要选「是」，需要备案号和授权文件。")
+        print("- 请逐项确认国区用户实际可用的生成功能；SDK 名、文案和网关地址不能替你作声明。")
     else:
         print("- 若后端也没有调用大模型，「人工智能生成或合成内容」可选「否」。")
-    print("- 「安全评估」：只有当用户能把 AI 生成内容公开发布或分享给他人时才选「是」，请人工核对上面的入口。")
+    print("- 安全评估另行判断：核对 AI 内容传播、端到端加密即时通信等实际功能。普通分享按钮本身不能决定选项。")
 
 
 if __name__ == "__main__":

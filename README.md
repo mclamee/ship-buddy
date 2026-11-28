@@ -7,7 +7,7 @@
 | 脚本 | 查什么 |
 | --- | --- |
 | `review_scan.py` | App Store、Google Play 和国内安卓市场（华为、小米、OPPO、vivo、应用宝）的常见拒审点：隐私清单、权限说明、账号注销、第三方登录、订阅条款、同意隐私政策前初始化 SDK、targetSdk、市场包自更新等 |
-| `aigc_detect.py` | App Store 中国大陆「App 合规」AI 申报：项目用了哪家大模型、有没有 AI 功能、有没有公开分享（决定要不要做安全评估） |
+| `aigc_detect.py` | 国区 AI 申报前，在源码中定位模型名称、生成和分享入口。需对照国区实际功能及后端路由，不能据此判定是否需要安全评估 |
 
 支持原生 iOS / Android、Flutter、React Native / Expo、uni-app。
 
@@ -50,12 +50,9 @@ npx skills add mclamee/ship-buddy
 
 ## 想让 Agent 帮你从头做完
 
-脚本只负责找线索。核对证据、判断轻重、写改法、起草审核回复和申诉，这些需要判断的部分做成了两个 Agent Skill，在支付宝 SkillPay 上架：
+如果免费脚本已经帮你找到问题，不需要购买。若要让 Agent 核对源码、按实际渠道解释结果、给出修改建议或起草拒审回复，可以试用我们自己的 [App 提审预审（SkillPay）](https://skillpay.alipay.com/shelf/product?productId=P0806000214878472&merchantCode=ship-buddy)。标价 ¥19.90/30 天，含 5 次免费试用；购买在支付宝确认。
 
-- **App 提审预审**：提审前完整预审，被拒后定位原因、起草回复（Apple 用英文，国内市场用中文）。
-- **国区 AI 合规申报助手**：告诉你两项声明选什么、该找谁要什么材料、要填什么，给厂商的申请说明和审核备注直接写好。
-
-货架：<https://skillpay.alipay.com/public/ship-buddy>
+**国区 AI 合规申报助手**目前是待上架的独立产品。本页的材料入口和免费脚本现在就可以用。
 
 Claude Code、Codex、Cursor、WorkBuddy 等支持 Skill 的 Agent 都能用。
 
