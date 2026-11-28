@@ -53,7 +53,7 @@ npx skills add mclamee/ship-buddy
 
 如果免费脚本已经帮你找到问题，不需要购买。若要让 Agent 核对源码、按实际渠道解释结果、给出修改建议或起草拒审回复，可以试用我们自己的 [App 提审预审（SkillPay）](https://skillpay.alipay.com/shelf/product?productId=P0806000214878472&merchantCode=ship-buddy)。标价 ¥19.90/30 天，含 5 次免费试用；购买在支付宝确认。
 
-**国区 AI 合规申报助手**目前是待上架的独立产品。本页的材料入口和免费脚本现在就可以用。
+[国区 AI 合规申报助手（¥29 一次买断）](https://skillpay.alipay.com/shelf/product?productId=P0806000215826644&merchantCode=ship-buddy)适合已经准备填写 App Store Connect 的团队：按国区实际使用的模型列材料、标出缺项，并起草给模型服务商的申请。想先看它如何区分代码线索与实际申报，可以从[双模型示例](examples/china-filing/)开始。
 
 Claude Code、Codex、Cursor、WorkBuddy 等支持 Skill 的 Agent 都能用。
 
