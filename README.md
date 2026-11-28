@@ -44,7 +44,8 @@ npx skills add mclamee/ship-buddy
 | 阿里云百炼（千问、万相） | 「大模型百炼合作协议备案自助申请助手」提交 |
 | 百度千帆（文心） | 百度智能云「管理中心 → 合同管理」基于订单申请 |
 | 硅基流动 | 企业实名后找企业微信客服填表，约 5 个工作日 |
-| DeepSeek、智谱、Kimi | 没有自助入口，联系商务 |
+| DeepSeek 直连 | [官方合作协议申请工单入口](https://static.deepseek.com/faq/index.html?lang=zh#/question/cooperation-agreement)。应用备案可提交工单申请标准框架协议；「对公汇款」里的空白模板不是你的授权证明 |
+| 智谱、Kimi | 向对应开放平台确认能否为你的开发者主体出具材料 |
 
 来源：[Apple 帮助页](https://developer.apple.com/help/app-store-connect/manage-compliance-information/view-china-mainland-compliance-information)、各厂商官方文档，整理于 2026-11。以官方最新页面为准。
 
