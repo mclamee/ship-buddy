@@ -12,9 +12,18 @@
 支持原生 iOS / Android、Flutter、React Native / Expo、uni-app。
 
 ```bash
-python3 review_scan.py  /path/to/your/app
-python3 aigc_detect.py  /path/to/your/app
+git clone https://github.com/mclamee/ship-buddy
+python3 ship-buddy/skills/ship-buddy-lite/review_scan.py  /path/to/your/app
+python3 ship-buddy/skills/ship-buddy-lite/aigc_detect.py  /path/to/your/app
 ```
+
+也可以作为 Agent Skill 安装（Claude Code、Codex、Cursor 等）：
+
+```bash
+npx skills add mclamee/ship-buddy
+```
+
+装好后对 Agent 说「提审前帮我检查一下」即可。
 
 输出是 Markdown 清单，每条带证据位置（文件:行号）、对应规则和改法，按「阻断 / 高风险 / 建议」排序。
 
