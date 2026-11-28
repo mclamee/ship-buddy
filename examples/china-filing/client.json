@@ -1,0 +1,8 @@
+{
+  "exampleOnly": true,
+  "app": "随手记（演示）",
+  "privacyTextCN": "智能摘要由火山引擎提供",
+  "privacyTextGlobal": "Summaries powered by Anthropic Claude",
+  "shareEndpoint": "/notes/shares",
+  "shareLabel": "发布到社区"
+}
