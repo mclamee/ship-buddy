@@ -19,3 +19,7 @@ python3 skills/ship-buddy-lite/aigc_detect.py examples/china-filing
 一条可以直接发给后端同事的话：**「请给我当前国区生产版『生成摘要』实际使用的模型登记名称、服务提供方，以及主模型不可用时走哪条路由。测试环境和海外版先不用发。」**
 
 只有材料真正到手，才把「待提供」改成「已取得」。[Apple 的字段和材料要求](https://developer.apple.com/cn/help/app-store-connect/manage-compliance-information/view-china-mainland-compliance-information)是填表依据；示例不是 Apple 的审核结论。
+
+**用在你自己的 App 上：** 如果这张表就够用，直接照着填。若要让编程 Agent 根据你项目的实际功能整理缺项、拟向模型服务商索取材料的文本，可选[国区 AI 合规申报助手，¥29 一次买断](https://skillpay.alipay.com/shelf/product?productId=P0806000215826644&merchantCode=ship-buddy)。它不代交，也不保证批准。
+
+如果样例没说到你卡住的地方，可以[留一个具体问题](https://github.com/mclamee/ship-buddy/issues/new?title=国区申报样例反馈)：例如「模型合同是公司的，开发者账号是个人的，先找谁确认？」这是公开讨论，只说场景即可，别贴合同、证件、源码或账号信息。
